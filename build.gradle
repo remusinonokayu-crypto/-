@@ -11,7 +11,11 @@ base {
 }
 
 repositories {
-    // Fabric Loom adds Maven Central and Fabric Maven automatically
+    maven {
+        name = 'Fabric'
+        url = 'https://maven.fabricmc.net/'
+    }
+    mavenCentral()
 }
 
 dependencies {
