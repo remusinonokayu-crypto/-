@@ -188,7 +188,7 @@ public class ChatTriggerClient implements ClientModInitializer {
                 } else {
                     job.heldInputKey = toInputKey(rule);
                     if (job.heldInputKey != null && client.getWindow() != null) {
-                        InputUtil.setKeyPressed(client.getWindow().getHandle(), job.heldInputKey.getCode(), true);
+                        KeyBinding.setKeyPressed(job.heldInputKey, true);
                     }
                 }
             }
@@ -207,7 +207,7 @@ public class ChatTriggerClient implements ClientModInitializer {
             job.heldKeyBinding = null;
         }
         if (job.heldInputKey != null && client.getWindow() != null) {
-            InputUtil.setKeyPressed(client.getWindow().getHandle(), job.heldInputKey.getCode(), false);
+            KeyBinding.setKeyPressed(job.heldInputKey, false);
             job.heldInputKey = null;
         }
     }
